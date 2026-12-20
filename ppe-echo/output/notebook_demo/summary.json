@@ -1,0 +1,65 @@
+{
+  "camera": "demo-camera-01",
+  "frames": 37,
+  "start_s": 0.0,
+  "duration_s": 18.0,
+  "observations": {
+    "positive": 141,
+    "violation": 21,
+    "unknown": 8
+  },
+  "unknown_share": 0.0471,
+  "zone_observations": {
+    "Walkway": {
+      "positive": 63,
+      "violation": 11
+    },
+    "Work bay": {
+      "positive": 78,
+      "violation": 10,
+      "unknown": 8
+    }
+  },
+  "episode_count": 2,
+  "episodes": [
+    {
+      "track_id": 101,
+      "zone": "Work bay",
+      "gear": "hardhat",
+      "priority": "high",
+      "first_violation_s": 2.0,
+      "confirmed_at_s": 4.0,
+      "last_violation_s": 6.5,
+      "violation_samples": 10,
+      "labels": {
+        "no_hardhat": 10
+      },
+      "review_status": "pending_human_review",
+      "closed_at_s": 8.0,
+      "observed_span_s": 4.5,
+      "mean_violation_confidence": 0.89,
+      "closure_reason": "positive_recovery",
+      "episode_id": "E001"
+    },
+    {
+      "track_id": 202,
+      "zone": "Walkway",
+      "gear": "vest",
+      "priority": "standard",
+      "first_violation_s": 10.0,
+      "confirmed_at_s": 12.0,
+      "last_violation_s": 14.5,
+      "violation_samples": 10,
+      "labels": {
+        "vest_wrong": 10
+      },
+      "review_status": "pending_human_review",
+      "closed_at_s": 16.0,
+      "observed_span_s": 4.5,
+      "mean_violation_confidence": 0.89,
+      "closure_reason": "positive_recovery",
+      "episode_id": "E002"
+    }
+  ],
+  "source_type": "synthetic_demo"
+}

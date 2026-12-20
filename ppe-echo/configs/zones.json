@@ -1,0 +1,14 @@
+{
+  "confidence": 0.55,
+  "ambiguity_margin": 0.1,
+  "confirm_seconds": 2.0,
+  "recovery_seconds": 1.0,
+  "unknown_timeout_seconds": 2.5,
+  "max_sample_gap_seconds": 1.0,
+  "min_samples": 3,
+  "camera": "demo-camera-01",
+  "zones": [
+    {"name": "Work bay", "rect": [0.50, 0.0, 1.0, 1.0], "required": ["hardhat", "vest", "gloves"], "priority": "high"},
+    {"name": "Walkway", "rect": [0.0, 0.0, 0.50, 1.0], "required": ["hardhat", "vest"], "priority": "standard"}
+  ]
+}

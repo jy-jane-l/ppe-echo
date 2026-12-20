@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPE Echo | Episode report</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1420;--panel:#111f2e;--edge:#263c50;--text:#e6edf4;--muted:#a2b3c5;--green:#48c8a0;--amber:#f5ad55;--violet:#9b9ac9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:36px 22px 64px}header{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--edge);padding-bottom:18px}
+.brand{font-size:22px;font-weight:750;letter-spacing:-.05em}.brand span{color:var(--green)}
+small{color:var(--muted);display:block;font-size:12px}h1{margin:25px 0 6px;font-size:clamp(30px,5vw,50px);letter-spacing:-.055em;line-height:1.1}
+h2{font-size:17px;margin:0 0 16px}p{color:var(--muted);margin:0 0 16px}
+.notice{color:#ffd098;background:#2e271d;border:1px solid #5b442d;padding:10px 14px;border-radius:8px;font-size:12px;letter-spacing:.035em}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.panel,.metric{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:18px}
+.metric b{font-size:31px;letter-spacing:-.045em;display:block;margin:5px 0}.metric small{font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.bar{display:flex;overflow:hidden;height:12px;border-radius:7px;background:#263c50;gap:1px}
+.positive{background:var(--green)}.violation,.high.episode{background:var(--amber)}.unknown{background:var(--violet)}.standard.episode{background:#65a9e6}
+.legend{display:flex;gap:15px;flex-wrap:wrap;margin:14px 0;color:var(--muted);font-size:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:4px;margin-right:5px}
+.zone{margin:12px 0}.zone .bar{margin:6px 0}
+.timeline{display:grid;grid-template-columns:105px 1fr 101px;align-items:center;gap:10px;margin:14px 0}.track{height:12px;border-radius:6px;background:#263c50;position:relative}.episode{position:absolute;top:0;height:12px;border-radius:6px}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--edge);vertical-align:top}th{color:var(--muted);font-size:12px}td{font-size:14px}.pill{display:inline-block;padding:3px 8px;border-radius:15px;font-size:12px;background:#24384d}.pill.high{background:#4c3523;color:#ffc783}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px}select{background:#1c2d3c;color:var(--text);border:1px solid var(--edge);border-radius:7px;padding:7px}footer{color:var(--muted);font-size:12px;margin-top:22px}
+@media(max-width:780px){.metrics{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+</style></head><body><main>
+<header><div class="brand">PPE<span>Echo</span></div><small>demo-camera-01 / 18.0s / 37 samples</small></header>
+<h1>Safety episodes, not bounding boxes.</h1><p>A time-based review queue for uncertain PPE observations.</p>
+<div class="notice">SYNTHETIC DEMO / Invented detections, not model performance</div>
+<section class="metrics">
+<div class="metric"><small>Review episodes</small><b>2</b><small>Temporally consolidated</small></div>
+<div class="metric"><small>High-priority episodes</small><b>1</b><small>Configured zone priority</small></div>
+<div class="metric"><small>Positive observations</small><b>82.9%</b><small>Not a worker compliance rate</small></div>
+<div class="metric"><small>Unknown observations</small><b>4.7%</b><small>Visibility or conflicting evidence</small></div>
+</section>
+<section class="grid"><div class="panel"><h2>Evidence mix</h2><div class="bar"><span class="positive" style="width:82.9412%" title="positive: 141"></span><span class="violation" style="width:12.3529%" title="violation: 21"></span><span class="unknown" style="width:4.7059%" title="unknown: 8"></span></div>
+<div class="legend"><span><i class="dot positive"></i>Positive 141</span><span><i class="dot violation"></i>Violation 21</span><span><i class="dot unknown"></i>Unknown 8</span></div>
+<small>Counts are required-PPE observations for visible, associated tracks, not people or safety incidents.</small>
+<div class="zone"><strong>Walkway</strong><div class="bar"><span class="positive" style="width:85.1351%"></span><span class="violation" style="width:14.8649%"></span><span class="unknown" style="width:0.0000%"></span></div><small>63 positive / 11 violation / 0 unknown</small></div><div class="zone"><strong>Work bay</strong><div class="bar"><span class="positive" style="width:81.2500%"></span><span class="violation" style="width:10.4167%"></span><span class="unknown" style="width:8.3333%"></span></div><small>78 positive / 10 violation / 8 unknown</small></div></div>
+<div class="panel"><h2>Observed episode spans</h2><small>Bars show first to last violating observation, with possible gaps. They do not prove continuous violations.</small>
+<div class="timeline"><small>E001 / hardhat</small><div class="track"><span class="episode high" style="left:11.111%;width:25.000%"></span></div><small>2.0s to 6.5s</small></div><div class="timeline"><small>E002 / vest</small><div class="track"><span class="episode standard" style="left:55.556%;width:25.000%"></span></div><small>10.0s to 14.5s</small></div></div></section>
+<section class="panel"><div class="toolbar"><h2>Review queue</h2>
+<label>Priority <select id="priority"><option value="all">All</option><option value="high">High</option><option value="standard">Standard</option></select></label></div>
+<div class="table-wrap"><table><thead><tr><th>Episode</th><th>Zone / evidence</th><th>Priority</th><th>Timing</th><th>Samples</th><th>Closure</th></tr></thead>
+<tbody><tr data-priority="high"><td><strong>E001</strong><small>Track 101</small></td><td>Work bay<small>no_hardhat (10)</small></td><td><span class="pill high">high</span></td><td>2.0s<small>Confirmed 4.0s</small></td><td>10<small>4.5s span</small></td><td>positive recovery<small>Pending human review</small></td></tr><tr data-priority="standard"><td><strong>E002</strong><small>Track 202</small></td><td>Walkway<small>vest_wrong (10)</small></td><td><span class="pill standard">standard</span></td><td>10.0s<small>Confirmed 12.0s</small></td><td>10<small>4.5s span</small></td><td>positive recovery<small>Pending human review</small></td></tr></tbody></table></div>
+</section><footer>Research prototype. All episodes require human review. No identities or raw imagery are included in this report. Lost tracks are not counted in the evidence mix.</footer>
+</main><script>
+document.getElementById("priority").addEventListener("change", function() {
+ document.querySelectorAll("tr[data-priority]").forEach(row => {
+  row.hidden = this.value !== "all" && row.dataset.priority !== this.value;
+ });
+});
+</script></body></html>

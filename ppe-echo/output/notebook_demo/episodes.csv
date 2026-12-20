@@ -1,0 +1,3 @@
+episode_id,track_id,zone,gear,priority,first_violation_s,confirmed_at_s,last_violation_s,closed_at_s,observed_span_s,violation_samples,mean_violation_confidence,labels,closure_reason,review_status
+E001,101,Work bay,hardhat,high,2.0,4.0,6.5,8.0,4.5,10,0.89,"{""no_hardhat"": 10}",positive_recovery,pending_human_review
+E002,202,Walkway,vest,standard,10.0,12.0,14.5,16.0,4.5,10,0.89,"{""vest_wrong"": 10}",positive_recovery,pending_human_review
